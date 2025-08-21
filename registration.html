@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .error {
+      color: red;
+      font-size: 12px;
+      display: none;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Student Registration</h2>
+    <form id="regForm">
+      
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <div id="nameError" class="error">Name must be at least 3 letters</div>
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <div id="emailError" class="error">Enter a valid email</div>
+
+      <label>Contact Number</label>
+      <input type="text" id="contact" placeholder="10-digit number">
+      <div id="contactError" class="error">Enter valid 10-digit number</div>
+
+      <label>Age</label>
+      <input type="number" id="age" placeholder="Enter your age">
+      <div id="ageError" class="error">Age must be between 5 and 100</div>
+
+      <label>Gender</label>
+      <select id="gender">
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <div id="genderError" class="error">Please select gender</div>
+
+      <button type="submit" id="submitBtn" disabled>Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const nameEl = document.getElementById("name");
+    const emailEl = document.getElementById("email");
+    const contactEl = document.getElementById("contact");
+    const ageEl = document.getElementById("age");
+    const genderEl = document.getElementById("gender");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const errors = {
+      name: document.getElementById("nameError"),
+      email: document.getElementById("emailError"),
+      contact: document.getElementById("contactError"),
+      age: document.getElementById("ageError"),
+      gender: document.getElementById("genderError"),
+    };
+
+    function validate() {
+      let valid = true;
+
+      // Name validation
+      if (nameEl.value.trim().length < 3) {
+        errors.name.style.display = "block";
+        valid = false;
+      } else {
+        errors.name.style.display = "none";
+      }
+
+      // Email validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(emailEl.value)) {
+        errors.email.style.display = "block";
+        valid = false;
+      } else {
+        errors.email.style.display = "none";
+      }
+
+      // Contact validation
+      const contactPattern = /^[0-9]{10}$/;
+      if (!contactPattern.test(contactEl.value)) {
+        errors.contact.style.display = "block";
+        valid = false;
+      } else {
+        errors.contact.style.display = "none";
+      }
+
+      // Age validation
+      const age = parseInt(ageEl.value);
+      if (isNaN(age) || age < 5 || age > 100) {
+        errors.age.style.display = "block";
+        valid = false;
+      } else {
+        errors.age.style.display = "none";
+      }
+
+      // Gender validation
+      if (genderEl.value === "") {
+        errors.gender.style.display = "block";
+        valid = false;
+      } else {
+        errors.gender.style.display = "none";
+      }
+
+      submitBtn.disabled = !valid;
+      return valid;
+    }
+
+    // Validate on input
+    document.querySelectorAll("#regForm input, #regForm select")
+      .forEach(el => el.addEventListener("input", validate));
+
+    // On form submit
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (validate()) {
+        alert("Form submitted successfully!");
+      }
+    });
+  </script>
+
+</body>
+</html>
